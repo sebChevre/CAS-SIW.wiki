@@ -4,11 +4,11 @@
 
 ## Requêtes PSARQL
 
-`SELECT ?name ?population WHERE {
-    ?x a yago:EuropeanCountries .
-    ?x dbpprop:commonName ?name .
+`SELECT ?name ?population WHERE {`
+    `?x a yago:EuropeanCountries .`
+    `?x dbpprop:commonName ?name .`
   
-    OPTIONAL{
-         ?x dbpedia-owl:populationTotal ?population
-    }
-}`
+    `OPTIONAL{`
+         `?x dbpedia-owl:populationTotal ?population`
+    `}`
+`}`
