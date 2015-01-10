@@ -4,6 +4,13 @@
 
 ## Requêtes PSARQL
 
-`fndngkjdfnhjnfgh`
-`dsfsdfdsfdsg`
-`sdfgfdsgfdsgfds`
+SELECT ?name ?population ?pop_est WHERE {
+  ?x a yago:EuropeanCountries .
+  ?x dbpprop:commonName ?name .
+  
+  OPTIONAL{
+      ?x dbpprop:populationCensus ?pop_est .
+      ?x dbpedia-owl:populationTotal ?population 
+      
+  }
+}
