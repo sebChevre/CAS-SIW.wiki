@@ -1,2 +1,3 @@
 # Projet de module
 ## Ressources
+[DBPedia SPARQL Builder](http://dbpedia.org/snorql/)
