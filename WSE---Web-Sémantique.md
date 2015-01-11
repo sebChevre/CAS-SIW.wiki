@@ -16,3 +16,23 @@ SELECT ?name ?population ?pop_est WHERE {
   }
 }
 ```
+
+```
+SELECT ?name ?population ?pop_est ?pop_est2 ?area ?density WHERE {
+  ?x a yago:EuropeanCountries .
+  ?x dbpprop:commonName ?name .
+
+  OPTIONAL{
+      ?x dbpprop:populationCensus ?pop_est 
+  }
+  OPTIONAL{
+      ?x dbpedia-owl:populationTotal ?population 
+  }OPTIONAL{
+      ?x dbpprop:frTotalPopulationEstimate ?pop_est2
+  }OPTIONAL{
+      ?x dbpedia-owl:PopulatedPlace ?area
+  }
+  
+
+}
+```
