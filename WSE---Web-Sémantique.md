@@ -13,27 +13,26 @@ SELECT ?name ?population ?pop_est WHERE {
   OPTIONAL{
       ?x dbpprop:populationCensus ?pop_est .
       ?x dbpedia-owl:populationTotal ?population 
-      
+    
   }
 }
 ```
 
 ```
-SELECT ?name ?population ?pop_est ?pop_est2 ?area ?density WHERE {
+SELECT ?name ?population  WHERE {
   ?x a yago:EuropeanCountries .
   ?x dbpprop:commonName ?name .
 
-  OPTIONAL{
-      ?x dbpprop:populationCensus ?pop_est 
-  }
-  OPTIONAL{
-      ?x dbpedia-owl:populationTotal ?population 
-  }OPTIONAL{
-      ?x dbpprop:frTotalPopulationEstimate ?pop_est2
-  }OPTIONAL{
-      ?x dbpedia-owl:PopulatedPlace ?area
-  }
+  OPTIONAL{?x dbpedia-owl:populationTotal ?populationTotal }
+  OPTIONAL{?x dbpprop:populationCensus ?popRecense }
+  OPTIONAL{?x dbpprop:frTotalPopulationEstimate ?popEstimation }
   
-
+  BIND(
+    IF(bound(?populationTotal), 
+      ?populationTotal, 
+      IF(bound(?popRecense),
+        ?popRecense,
+        ?popEstimation)) 
+  as ?population)
 }
 ```
