@@ -1,7 +1,7 @@
 # Projet de module
 ## Ressources
 [DBPedia SPARQL Builder](http://dbpedia.org/snorql/)
-
+[W3C Reference](http://www.w3.org/TR/sparql11-query/#func-bound)
 ## Requêtes PSARQL
 
 ```
