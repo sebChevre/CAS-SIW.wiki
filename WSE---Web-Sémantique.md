@@ -53,3 +53,33 @@ SELECT DISTINCT ?name ?population  WHERE {
   as ?population)
 }
 ```
+
+```
+SELECT DISTINCT ?name ?population ?populationTotal ?popRecense ?popEstimation ?area ?density WHERE {
+  ?x a yago:EuropeanCountries .
+  ?x dbpprop:commonName ?name .
+
+  OPTIONAL{?x dbpprop:populationDensityKm ?density } 
+  OPTIONAL{?x dbpprop:areaKm ?area}
+  OPTIONAL{?x dbpedia-owl:populationTotal ?populationTotal }
+  OPTIONAL{?x dbpprop:populationCensus ?popRecense }
+  OPTIONAL{?x dbpprop:frTotalPopulationEstimate ?popEstimation }
+
+  BIND(
+    IF(bound(?populationTotal), 
+      ?populationTotal, 
+      IF(bound(?popRecense),
+        ?popRecense,
+        IF(bound(?popEstimation),
+          ?popEstimation,
+          IF(bound(?area),
+            xsd:integer(?density * ?area), 
+            0
+          )
+           
+        )
+      )
+    )
+  as ?population)
+}
+```
