@@ -83,3 +83,19 @@ SELECT DISTINCT ?name ?population ?populationTotal ?popRecense ?popEstimation ?a
   as ?population)
 }
 ```
+
+```
+PREFIX db: <http://dbpedia.org/resource/>
+PREFIX onto: <http://dbpedia.org/ontology/>
+SELECT DISTINCT *
+WHERE {
+   ?city onto:country db:Switzerland .
+   ?city rdf:type dbpedia-owl:Settlement .
+    ?city rdfs:label ?label .
+    ?city dbpedia-owl:abstract ?abstract 
+    OPTIONAL{?city dbpprop:website ?website}
+    OPTIONAL{?city dbpedia-owl:populationTotal ?pop}
+         
+  FILTER ( lang(?abstract) = 'fr' && lang(?label) = 'fr')
+}
+```
