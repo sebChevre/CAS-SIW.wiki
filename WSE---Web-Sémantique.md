@@ -87,15 +87,25 @@ SELECT DISTINCT ?name ?population ?populationTotal ?popRecense ?popEstimation ?a
 ```
 PREFIX db: <http://dbpedia.org/resource/>
 PREFIX onto: <http://dbpedia.org/ontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX : <http://dbpedia.org/resource/>
+PREFIX dbpedia2: <http://dbpedia.org/property/>
+PREFIX dbpedia: <http://dbpedia.org/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT *
 WHERE {
    ?city onto:country db:Switzerland .
    ?city rdf:type dbpedia-owl:Settlement .
     ?city rdfs:label ?label .
-    ?city dbpedia-owl:abstract ?abstract 
+    ?city dbpedia-owl:abstract ?abstract .
+    ?city dbpprop:population ?pop .
     OPTIONAL{?city dbpprop:website ?website}
-    OPTIONAL{?city dbpedia-owl:populationTotal ?pop}
-         
+    
   FILTER ( lang(?abstract) = 'fr' && lang(?label) = 'fr')
 }
 ```
